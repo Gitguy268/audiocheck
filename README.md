@@ -102,6 +102,7 @@ Verdicts are worded as evidence, never as a flat "fake". Some real recordings ha
 ## Limits
 
 - **A clean result is not proof.** MP3 made with LAME's V0 preset has no low-pass filter, so there is no edge to find. The test suite contains such a file and audiocheck passes it; the test says so openly.
+- **An optional model.** [docs/transcode-model.md](docs/transcode-model.md) describes a small classifier that also looks below the cutoff and catches more transcodes than the cutoff rule. It is not wired into the page yet.
 - **The thresholds were set on generated noise.** Noise is an easy case. Quiet or treble-poor music can be misjudged, which is why the spectrogram and the numbers are always shown next to the verdict.
 - **Brave.** Brave Shields scales decoded audio by a tiny random factor to prevent fingerprinting. audiocheck notices, and skips the bit-depth and checksum checks there. Turning Shields off for the page may bring them back; that has not been tested.
 - **Browsers.** Tested in Chromium and Brave. Firefox and Safari are untested.
@@ -164,6 +165,7 @@ The code is MIT licensed, see [LICENSE](LICENSE). audiocheck is built on these p
 | [fft.js](https://github.com/indutny/fft.js) | Fedor Indutny | MIT | The FFT behind the spectrum and spectrogram |
 | [loudness-worklet](https://github.com/lcweden/loudness-worklet) | lcweden | MIT | Loudness, loudness range and true peak |
 | [@noble/hashes](https://github.com/paulmillr/noble-hashes) | Paul Miller | MIT | MD5 for the FLAC checksum |
+| [onnxruntime-web](https://github.com/microsoft/onnxruntime) | Microsoft | MIT | Running the optional transcode model (`src/transcode.ts`) |
 
 Ideas and published numbers, with no code copied:
 

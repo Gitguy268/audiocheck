@@ -28,3 +28,6 @@ playwright-report/
 *.sw?
 .vercel/
 node_modules/
+
+# Model file for src/transcode.ts, downloaded from Hugging Face (docs/transcode-model.md)
+public/models/
