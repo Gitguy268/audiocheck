@@ -30,7 +30,7 @@
     "music-metadata": "13.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@types/node": "26.6.6",
     "axe-core": "4.14.1",
     "onnxruntime-web": "1.31.1",
