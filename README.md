@@ -20,11 +20,8 @@
 
 The files in the screenshot are generated test signals (noise and sine tones), not music.
 
-<!-- live-links -->
 **Live:** [gitguy268.github.io/audiocheck](https://gitguy268.github.io/audiocheck/) · [audiocheck-one.vercel.app](https://audiocheck-one.vercel.app)
-<!-- /live-links -->
 
-<!-- run-steps:start -->
 ## Run it locally, step by step
 
 1. **Install [Node.js](https://nodejs.org) 24** or newer.
@@ -49,7 +46,6 @@ The files in the screenshot are generated test signals (noise and sine tones), n
    ```
 
 5. **Open <http://localhost:5173/>** in your browser. Press `Ctrl+C` in the terminal to stop.
-<!-- run-steps:end -->
 
 ## Use it
 
