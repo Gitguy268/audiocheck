@@ -120,6 +120,8 @@ test("flat tops are counted, a clean sine is not", () => {
   assert.ok(clipped.clipRuns > 1500, `runs: ${clipped.clipRuns}`);
   assert.ok(clipped.clippedSamples > clipped.clipRuns * 3);
   assert.deepEqual(sampleStats([sine(0.5)]), { peak: sampleStats([sine(0.5)]).peak, clippedSamples: 0, clipRuns: 0 });
+  // A flat top that lasts until the end of the file counts too.
+  assert.deepEqual(sampleStats([Float32Array.of(0, 1, 1, 1)]), { peak: 1, clippedSamples: 3, clipRuns: 1 });
 });
 
 const flac: Facts = {
