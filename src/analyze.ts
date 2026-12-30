@@ -33,6 +33,7 @@ export function analyzeSpectrum(channels: readonly Float32Array[], sampleRate: n
   const sum = new Float64Array(half);
   const column = new Float64Array(SPEC_ROWS);
   const cells = new Float64Array(SPEC_COLS * SPEC_ROWS);
+  const rows = Uint8Array.from({ length: half }, (_, k) => Math.floor((k * SPEC_ROWS) / half));
 
   for (let f = 0; f < frames; f++) {
     const start = Math.round(f * step);
@@ -41,9 +42,11 @@ export function analyzeSpectrum(channels: readonly Float32Array[], sampleRate: n
       for (let i = 0; i < n; i++) input[i] = (data[start + i] ?? 0) * window[i]!;
       fft.realTransform(out, input);
       for (let k = 0; k < half; k++) {
-        const p = out[2 * k]! ** 2 + out[2 * k + 1]! ** 2;
+        const re = out[2 * k]!;
+        const im = out[2 * k + 1]!;
+        const p = re * re + im * im;
         sum[k]! += p;
-        const row = Math.floor((k * SPEC_ROWS) / half);
+        const row = rows[k]!;
         if (p > column[row]!) column[row] = p;
       }
     }
@@ -233,7 +236,8 @@ export function sampleStats(channels: readonly Float32Array[]): SampleStats {
       let run = 0;
       let last = 0;
       for (let i = 0; i <= data.length; i++) {
-        const v = data[i];
+        // One step past the end closes a run that reaches the last sample.
+        const v = i < data.length ? data[i]! : 0;
         const at = v === hi && hi >= near ? 1 : v === lo && -lo >= near ? -1 : 0;
         if (at !== 0 && at === last) {
           run++;
